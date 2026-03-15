@@ -1,0 +1,18 @@
+[
+  "GlucoseLevel",
+  "HbA1c",
+  "FastingGlucose",
+  "LipidLevel",
+  "BMI",
+  "Age",
+  "DiabetesPedigreeFunction",
+  "FamilyHistoryDiabetes",
+  "Hypertension",
+  "HighCholesterol",
+  "HeartDiseaseHistory",
+  "SmokingStatus",
+  "FruitsVeggies",
+  "GenHealth",
+  "DiffWalk",
+  "Income"
+]

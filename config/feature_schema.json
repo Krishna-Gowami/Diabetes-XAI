@@ -1,0 +1,166 @@
+{
+  "schema_version": "2.0",
+  "feature_count": 16,
+  "target_column": "Diabetes_012",
+  "features": [
+    {
+      "name": "GlucoseLevel",
+      "type": "continuous",
+      "category": "lab_value",
+      "unit": "mg/dL",
+      "min": 44,
+      "max": 500,
+      "shap_weight": 0.42,
+      "clinical_note": "Primary diagnostic marker"
+    },
+    {
+      "name": "HbA1c",
+      "type": "continuous",
+      "category": "lab_value",
+      "unit": "%",
+      "min": 3.5,
+      "max": 14.0,
+      "shap_weight": 0.38,
+      "clinical_note": "3-month blood sugar average"
+    },
+    {
+      "name": "FastingGlucose",
+      "type": "continuous",
+      "category": "lab_value",
+      "unit": "mg/dL",
+      "min": 60,
+      "max": 400,
+      "shap_weight": 0.30,
+      "clinical_note": "Fasting glucose — separates pre-diabetic threshold"
+    },
+    {
+      "name": "LipidLevel",
+      "type": "continuous",
+      "category": "lab_value",
+      "unit": "mg/dL",
+      "min": 50,
+      "max": 600,
+      "shap_weight": 0.15,
+      "clinical_note": "Dyslipidaemia comorbidity marker"
+    },
+    {
+      "name": "BMI",
+      "type": "continuous",
+      "category": "anthropometric",
+      "unit": "kg/m2",
+      "min": 10.0,
+      "max": 70.0,
+      "shap_weight": 0.21,
+      "clinical_note": "Obesity — major modifiable risk"
+    },
+    {
+      "name": "Age",
+      "type": "continuous",
+      "category": "demographic",
+      "unit": "years",
+      "min": 1,
+      "max": 120,
+      "shap_weight": 0.18,
+      "clinical_note": "Risk increases with age"
+    },
+    {
+      "name": "DiabetesPedigreeFunction",
+      "type": "continuous",
+      "category": "genetic",
+      "unit": null,
+      "min": 0.0,
+      "max": 2.5,
+      "shap_weight": 0.14,
+      "clinical_note": "Hereditary diabetes risk"
+    },
+    {
+      "name": "FamilyHistoryDiabetes",
+      "type": "binary",
+      "category": "medical_history",
+      "values": [0, 1],
+      "shap_weight": 0.12,
+      "clinical_note": "First-degree relative with diabetes"
+    },
+    {
+      "name": "Hypertension",
+      "type": "binary",
+      "category": "medical_history",
+      "values": [0, 1],
+      "shap_weight": 0.10,
+      "clinical_note": "Co-occurring condition"
+    },
+    {
+      "name": "HighCholesterol",
+      "type": "binary",
+      "category": "medical_history",
+      "values": [0, 1],
+      "shap_weight": 0.09,
+      "clinical_note": "Metabolic syndrome indicator"
+    },
+    {
+      "name": "HeartDiseaseHistory",
+      "type": "binary",
+      "category": "medical_history",
+      "values": [0, 1],
+      "shap_weight": 0.08,
+      "clinical_note": "Cardiovascular comorbidity"
+    },
+    {
+      "name": "SmokingStatus",
+      "type": "categorical",
+      "category": "lifestyle",
+      "values": ["never", "former", "current"],
+      "shap_weight": 0.06,
+      "clinical_note": "Modifiable lifestyle risk"
+    },
+    {
+      "name": "FruitsVeggies",
+      "type": "binary",
+      "category": "lifestyle",
+      "values": [0, 1],
+      "shap_weight": 0.05,
+      "clinical_note": "Daily fruit and vegetable intake"
+    },
+    {
+      "name": "GenHealth",
+      "type": "categorical",
+      "category": "lifestyle",
+      "values": [1, 2, 3, 4, 5],
+      "shap_weight": 0.11,
+      "clinical_note": "General health scale 1=excellent...5=poor"
+    },
+    {
+      "name": "DiffWalk",
+      "type": "binary",
+      "category": "medical_history",
+      "values": [0, 1],
+      "shap_weight": 0.09,
+      "clinical_note": "Difficulty walking/climbing stairs"
+    },
+    {
+      "name": "Income",
+      "type": "ordinal",
+      "category": "lifestyle",
+      "values": [1, 2, 3, 4, 5, 6, 7, 8],
+      "shap_weight": 0.04,
+      "clinical_note": "Income scale 1-8"
+    }
+  ],
+  "target": {
+    "name": "Diabetes_012",
+    "type": "multiclass",
+    "values": {
+      "0": "No Diabetes",
+      "1": "Pre-Diabetes",
+      "2": "Diabetes"
+    }
+  },
+  "deprecated_features": ["SkinThickness"],
+  "preprocessing_order": [
+    "drop_deprecated",
+    "impute_missing",
+    "cap_outliers",
+    "encode_categorical",
+    "scale_continuous"
+  ]
+}

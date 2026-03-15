@@ -1,0 +1,72 @@
+.analytics { max-width: 1000px; }
+
+.analytics-header { margin-bottom: 24px; }
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.stat-card { display: flex; flex-direction: column; }
+
+.charts-row {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.chart-large, .chart-small { min-height: 320px; }
+
+.chart-tooltip {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+.tooltip-label { font-weight: 600; margin-bottom: 4px; color: var(--text-secondary); text-transform: uppercase; font-size: 11px; }
+
+.donut-pair { display: flex; gap: 16px; justify-content: center; margin-top: 12px; }
+.donut-block { text-align: center; }
+.donut-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+.donut-legend { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* Pipeline */
+.pipeline-card { margin-bottom: 20px; }
+.pipeline-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.pipeline-step {
+  flex: 1;
+  min-width: 120px;
+  padding: 12px 16px;
+  background: var(--bg-elevated);
+  border: 1px solid;
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+.pipeline-step-label { font-size: 13px; font-weight: 600; }
+.pipeline-step-val { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+.pipeline-arrow { color: var(--text-muted); font-size: 18px; flex-shrink: 0; }
+
+/* Feature importance table */
+.fi-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
+.fi-table th {
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.fi-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+.fi-table tr:hover td { background: var(--bg-elevated); }

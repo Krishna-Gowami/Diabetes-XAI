@@ -1,0 +1,8 @@
+{
+  "checksums": {
+    "diabetes_model": "5ed425cb937e255be6d0ecb77646a8a1877152424a288f7c56e54ec3a0f5da99",
+    "scaler": "af50bf4ab82571a4f03b119c72c75fd7b828cc81fc376b7b0a67ea394109497d",
+    "ctgan_model": "a3379f6c40f7a254e64bc2e55c49eba652ba77d2566804bee0a1bcc54bd9f186"
+  },
+  "artifact_dir": "C:\\Users\\krish\\Desktop\\XAI\\diabetes-xai-system\\artifacts"
+}

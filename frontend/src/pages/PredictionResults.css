@@ -1,0 +1,125 @@
+.results { max-width: 960px; }
+
+.risk-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  margin-bottom: 24px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.risk-alert .alert-time {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.8;
+}
+.alert--high   { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; }
+.alert--medium { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.3); color: #fcd34d; }
+.alert--low    { background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3); color: #86efac; }
+
+/* Metric row */
+.metrics-row {
+  display: grid;
+  grid-template-columns: 200px 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.metric-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.metric-diagnosis {
+  font-size: 22px;
+  font-weight: 700;
+}
+.metric-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Gauge */
+.gauge-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.gauge-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+.gauge-value { font-size: 26px; font-weight: 800; display: block; }
+.gauge-label { font-size: 11px; color: var(--text-muted); }
+
+/* SHAP card */
+.shap-card { margin-bottom: 20px; }
+.card-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+.card-desc  { font-size: 13px; color: var(--text-secondary); margin-bottom: 20px; }
+
+.shap-list { display: flex; flex-direction: column; gap: 12px; }
+.shap-row  { display: grid; grid-template-columns: 200px 1fr 80px; gap: 12px; align-items: center; }
+.shap-feat { font-size: 13px; color: var(--text-secondary); }
+.shap-bar-track {
+  height: 10px;
+  background: var(--border-card);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.shap-bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.8s ease;
+}
+.shap-val { font-size: 13px; font-weight: 600; text-align: right; }
+
+/* Lower row */
+.lower-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.factor-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.factor-item { display: flex; align-items: flex-start; gap: 10px; }
+.factor-dot  { width: 8px; height: 8px; border-radius: 50%; background: var(--teal-primary); margin-top: 6px; flex-shrink: 0; }
+
+.rec-list    { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.rec-item    { display: flex; gap: 10px; }
+.rec-check   {
+  width: 22px; height: 22px;
+  background: rgba(34,197,94,0.15);
+  color: #86efac;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.rec-text { font-size: 13px; color: var(--text-secondary); }
+
+.result-actions { display: flex; gap: 12px; align-items: center; }
+
+.no-result {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 16px; min-height: 60vh; text-align: center;
+}
+.no-result h2 { font-size: 22px; }
+.no-result p  { color: var(--text-secondary); }

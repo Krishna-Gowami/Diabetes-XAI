@@ -1,0 +1,122 @@
+# ============================================================
+# Diabetes XAI System - Master Configuration
+# ============================================================
+
+project:
+  name: "Diabetes XAI System"
+  version: "2.0.0"
+  seed: 42
+  description: "End-to-end Diabetes Prediction with CTGAN + SHAP Explainability"
+
+# ------ Paths -----------------------------------------------
+paths:
+  data:
+    raw: "data/raw/diabetes.csv"
+    processed: "data/processed/cleaned_data.csv"
+    synthetic: "data/synthetic/ctgan_generated.csv"
+  artifacts:
+    dir: "artifacts"
+    ctgan_model: "artifacts/ctgan_model.pkl"
+    best_model: "artifacts/diabetes_model.pkl"
+    scaler: "artifacts/scaler.pkl"
+    label_encoder: "artifacts/label_encoder.pkl"
+    shap_explainer: "artifacts/shap_explainer.pkl"
+    feature_columns: "artifacts/feature_columns.json"
+    evaluation_report: "artifacts/evaluation_report.json"
+  logs:
+    dir: "logs"
+    training: "logs/training.log"
+    inference: "logs/inference.log"
+    api: "logs/api.log"
+
+# ------ Data Processing -------------------------------------
+preprocessing:
+  test_size: 0.20
+  random_state: 42
+  outlier_method: "iqr"          # iqr or zscore
+  outlier_cap: true              # Cap rather than remove
+  imputation_strategy:
+    continuous: "median"
+    categorical: "mode"
+  features_to_drop:
+    - "SkinThickness"            # Low-signal field per SRS
+
+# ------ SMOTE -----------------------------------------------
+smote:
+  enabled: true
+  random_state: 42
+  k_neighbors: 5
+
+# ------ CTGAN -----------------------------------------------
+ctgan:
+  epochs: 20
+  batch_size: 500
+  verbose: true
+  synthetic_ratio: 1.0          # Generate 1x real training rows
+  random_state: 42
+
+# ------ Model Training --------------------------------------
+models:
+  logistic_regression:
+    max_iter: 1000
+    random_state: 42
+    C: 1.0
+    solver: "lbfgs"
+  random_forest:
+    n_estimators: 200
+    max_depth: 10
+    random_state: 42
+    n_jobs: -1
+  xgboost:
+    n_estimators: 200
+    max_depth: 6
+    learning_rate: 0.1
+    random_state: 42
+    use_label_encoder: false
+    eval_metric: "logloss"
+    n_jobs: -1
+
+# ------ Evaluation ------------------------------------------
+evaluation:
+  metric_for_selection: "f1_score"   # Auto-select by F1
+  min_f1_threshold: 0.78
+  cv_folds: 5
+
+# ------ SHAP ------------------------------------------------
+shap:
+  max_display: 10
+  top_features: 3
+  explainer_type: "auto"         # auto | tree | linear
+
+# ------ Inference -------------------------------------------
+inference:
+  max_latency_seconds: 3.0
+  validate_schema: true
+
+# ------ API -------------------------------------------------
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: true
+  workers: 1
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://localhost:5173"
+    - "http://127.0.0.1:3000"
+
+# ------ Logging ---------------------------------------------
+logging:
+  level: "INFO"                  # DEBUG | INFO | WARNING | ERROR
+  format: "%(asctime)s | %(name)-20s | %(levelname)-8s | %(message)s"
+  date_format: "%Y-%m-%d %H:%M:%S"
+  max_bytes: 10485760            # 10 MB
+  backup_count: 5
+
+# ------ Report ----------------------------------------------
+report:
+  language: "en"
+  recommendations:
+    glucose_high_threshold: 126
+    bmi_high_threshold: 30
+    hba1c_high_threshold: 6.5
+    fasting_glucose_high_threshold: 100

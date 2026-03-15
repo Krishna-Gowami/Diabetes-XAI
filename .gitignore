@@ -1,0 +1,58 @@
+   # --- Python ---
+   __pycache__/
+   *.py[cod]
+   *.pyo
+   *.pyd
+   *.so
+   *.dll
+
+   # Virtual environments
+   .venv/
+   venv/
+   env/
+
+   # Python tooling
+   .eggs/
+   *.egg-info/
+   dist/
+   build/
+   .coverage
+   htmlcov/
+   .pytest_cache/
+   .mypy_cache/
+   .ipynb_checkpoints/
+
+   # --- Data & artifacts ---
+   data/raw/
+   data/processed/
+   data/synthetic/
+   artifacts/
+   logs/
+
+   # SHAP / explainability outputs (if you generate them)
+   **/shap_outputs/
+   **/shap_plots/
+
+   # --- Node / React frontend ---
+   frontend/node_modules/
+   frontend/.next/
+   frontend/.turbo/
+   frontend/dist/
+   frontend/build/
+
+   # Frontend logs
+   frontend/npm-debug.log*
+   frontend/yarn-debug.log*
+   frontend/yarn-error.log*
+   frontend/pnpm-debug.log*
+
+   # --- Editor/OS files ---
+   .vscode/
+   .idea/
+   .DS_Store
+   Thumbs.db
+
+   # --- Environment / secrets ---
+   .env
+   .env.*
+   *.log
