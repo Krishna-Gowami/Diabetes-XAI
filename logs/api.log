@@ -1,5 +1,0 @@
-{"timestamp": "2026-03-15T13:35:54.366354Z", "level": "INFO", "logger": "api", "message": "GET /health -> 200  [3.1 ms]"}
-{"timestamp": "2026-03-15T13:36:06.306138Z", "level": "INFO", "logger": "api", "message": "GET /model-info -> 200  [118.5 ms]"}
-{"timestamp": "2026-03-15T13:39:00.366139Z", "level": "INFO", "logger": "api", "message": "POST /predict -> 200  [269.7 ms]"}
-{"timestamp": "2026-03-15T13:39:50.898914Z", "level": "INFO", "logger": "api", "message": "GET /model-info -> 200  [1.6 ms]"}
-{"timestamp": "2026-03-15T13:39:50.913868Z", "level": "INFO", "logger": "api", "message": "GET /model-info -> 200  [2.3 ms]"}
