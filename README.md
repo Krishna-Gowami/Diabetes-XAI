@@ -1,125 +1,155 @@
-# Diabetes XAI System
+# 🏥 Diabetes XAI System v2.0
 
-## 🏥 Overview
-End-to-end Diabetes Risk Prediction system with **CTGAN Synthetic Data Augmentation** and **SHAP Explainable AI**.
+An end-to-end Clinical Decision Support System (CDSS) for Diabetes Risk Prediction utilizing **CTGAN Synthetic Data Augmentation** and **SHAP Explainable AI**.
 
-| Feature | Detail |
-|---------|--------|
-| **Models** | Logistic Regression, Random Forest, XGBoost |
-| **Augmentation** | CTGAN (Conditional Tabular GAN) |
-| **Explainability** | SHAP TreeExplainer / LinearExplainer |
-| **Target F1** | ≥ 0.78 on diabetic class |
-| **Inference SLA** | < 3 seconds end-to-end |
+## 🌟 Overview
+This system is designed to provide high-fidelity diabetes risk assessments while maintaining full transparency. Unlike "black-box" models, this system uses SHAP (SHalpey Additive exPlanations) to tell clinicians *why* a specific prediction was made, highlighting the most influential health markers for each individual patient.
+
+### Key Technical Pillars:
+- **CTGAN Augmentation**: Uses Conditional Tabular GANs to handle class imbalance by generating realistic synthetic patient records.
+- **Explainable AI (XAI)**: Integrated SHAP analysis for every prediction, providing local (individual) and global feature importance.
+- **Production-Ready API**: High-performance FastAPI backend with < 3s end-to-end latency.
+- **Modern UI**: React-based dashboard with interactive data visualization of clinical risks.
 
 ---
 
-## 📁 Project Structure
-```
+## 📁 Project Architecture
+```text
 diabetes-xai-system/
-├── config/              # YAML config + feature schema JSON
-├── data/raw|processed|synthetic/
-├── artifacts/           # Saved model, scaler, CTGAN, SHAP
+├── api/                 # FastAPI REST server & endpoint logic
+├── artifacts/           # Versioned models, scalers, and SHAP explainers
+├── config/              # YAML configurations & clinical feature schemas
+├── data/                # Data lake (raw, processed, synthetic)
+├── frontend/            # React + Vite dashboard
+├── pipelines/           # Training and Inference orchestrators
 ├── src/
-│   ├── data_processing/ # load, clean, split, SMOTE
-│   ├── synthetic_data/  # CTGAN train + generate
-│   ├── models/          # train + evaluate + select
-│   ├── explainability/  # SHAP + text explanation
-│   ├── inference/       # preprocess + predict + explain
-│   └── utils/           # logger, save/load artifacts
-├── pipelines/           # Training & Inference orchestrators
-├── api/                 # FastAPI REST server
-├── frontend/            # React + Node.js dashboard
-├── tests/               # pytest suites
-└── logs/                # Rotating log files
+│   ├── data_processing/ # Data cleaning, SMOTE, & scaling
+│   ├── synthetic_data/  # CTGAN training & generation logic
+│   ├── models/          # Model training, evaluation, & selection
+│   ├── explainability/  # SHAP integration & narrative generation
+│   └── inference/       # Real-time preprocessing & prediction
+├── tests/               # Pytest suite (Model, API, Inference)
+└── requirements.txt     # Python dependencies
 ```
 
 ---
 
-## 🚀 Quick Start
+## ⚙️ Setup & Installation
 
-### 1. Install dependencies
+### Prerequisites
+- **Python**: 3.8 or higher
+- **Node.js**: 18.x or higher
+- **Package Manager**: `pip` and `npm`
+
+### 1. Backend Environment
 ```bash
+# Create a virtual environment
+python -m venv .venv
+
+# Activate it
+# On Windows:
+.venv\Scripts\activate
+# On macOS/Linux:
+source .venv/bin/activate
+
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-### 2. Prepare data
-Place your diabetes CSV at `data/raw/diabetes.csv`.
+### 2. Frontend Environment
+```bash
+cd frontend
+npm install
+cd ..
+```
 
-### 3. Run training pipeline
+### 3. Data Preparation
+Ensure the raw dataset is available at:
+`data/raw/diabetes.csv`
+
+---
+
+## 🧪 Training & Evaluation
+
+The system supports an automated training pipeline that handles everything from cleaning to model selection.
+
+### Running the Pipeline
 ```bash
 python pipelines/training_pipeline.py
 ```
 
-### 4. Start the API
+### What happens inside?
+1. **Cleaning**: Outlier capping (IQR) and missing value imputation.
+2. **Balancing**: SMOTE is applied to address initial class imbalance.
+3. **Augmentation**: (Optional) CTGAN generates synthetic samples to improve model robustness.
+4. **Training**: Trains Logistic Regression, Random Forest, and XGBoost.
+5. **Selection**: Automatically selects the best model based on **F1-Score** (Target ≥ 0.78).
+6. **Persistence**: Saves the model, scaler, and SHAP explainer to `/artifacts`.
+
+---
+
+## 🚀 Running the System
+
+### 1. Start the Backend API
+The API serves predictions and SHAP explanations at `http://localhost:8000`.
 ```bash
 python -m uvicorn api.prediction_api:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-### 5. Start the frontend
+### 2. Start the Frontend Dashboard
+The dashboard allows interactive patient data entry and visualizes results.
 ```bash
 cd frontend
-npm install
 npm run dev
 ```
+Accessible at: `http://localhost:3000`
 
 ---
 
-## 🔬 Clinical Features (16)
+## 🔬 Clinical Feature Schema (BRFSS)
 
-| Feature | Type | SHAP Weight |
-|---------|------|-------------|
-| GlucoseLevel | Continuous | 0.42 |
-| HbA1c | Continuous | 0.38 |
-| FastingGlucose | Continuous | 0.30 |
-| BMI | Continuous | 0.21 |
-| Age | Continuous | 0.18 |
-| DiabetesPedigreeFunction | Continuous | 0.14 |
-| GenHealth | Ordinal | 0.11 |
-| LipidLevel | Continuous | 0.15 |
-| FamilyHistoryDiabetes | Binary | 0.12 |
-| Hypertension | Binary | 0.10 |
-| HighCholesterol | Binary | 0.09 |
-| DiffWalk | Binary | 0.09 |
-| HeartDiseaseHistory | Binary | 0.08 |
-| SmokingStatus | Categorical | 0.06 |
-| FruitsVeggies | Binary | 0.05 |
-| Income | Ordinal | 0.04 |
+The system is trained on 21 primary features and 5 engineered biomarkers.
+
+| Category | Features |
+|----------|----------|
+| **Medical History** | HighBP, HighChol, Stroke, HeartDiseaseorAttack |
+| **Anthropometric** | BMI, Sex, Age (13 groups) |
+| **Lifestyle** | Smoker, PhysActivity, Fruits, Veggies, HvyAlcoholConsump |
+| **Self-Report** | GenHlth (1-5), MentHlth (0-30 days), PhysHlth (0-30 days) |
+| **Derived (XAI)** | CardioRiskCount, LifestyleRiskCount, BMI_Age Interaction |
 
 ---
 
-## 🧪 Testing
+## 🧪 Testing Suite
+We use `pytest` for unit and integration testing.
+
 ```bash
+# Run all tests
+pytest tests/ -v
+
+# Run with coverage report
 pytest tests/ -v --cov=src
 ```
 
+### Test Categories:
+- **test_model.py**: Validates model training logic and performance requirements.
+- **test_inference.py**: Ensures the preprocessing pipeline handles edge cases correctly.
+- **test_synthetic_data.py**: Verifies the distribution of CTGAN-generated data.
+
 ---
 
-## 📋 API Usage
-
-```bash
-curl -X POST http://localhost:8000/predict \
-  -H "Content-Type: application/json" \
-  -d '{
-    "GlucoseLevel": 180,
-    "HbA1c": 7.2,
-    "FastingGlucose": 126,
-    "LipidLevel": 210,
-    "BMI": 32.1,
-    "Age": 55,
-    "DiabetesPedigreeFunction": 0.627,
-    "FamilyHistoryDiabetes": 1,
-    "Hypertension": 1,
-    "HighCholesterol": 1,
-    "HeartDiseaseHistory": 0,
-    "SmokingStatus": "former",
-    "FruitsVeggies": 0,
-    "GenHealth": 3,
-    "DiffWalk": 0,
-    "Income": 4
-  }'
+## 📊 System Topology
+```mermaid
+graph LR
+    A[Patient Data] --> B(FastAPI)
+    B --> C{Best Model}
+    C --> D[Prediction]
+    C --> E[SHAP Explainer]
+    D & E --> F[React Dashboard]
+    F --> G[Explainable Result]
 ```
 
 ---
 
 ## 📜 License
-MIT — for academic and research use.
+MIT — For academic and clinical research use.
