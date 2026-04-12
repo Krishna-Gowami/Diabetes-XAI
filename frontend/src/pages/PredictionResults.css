@@ -1,125 +1,298 @@
 .results { max-width: 960px; }
 
-.risk-alert {
+/* ── Page header ─────────────────────────────────────────────────────────── */
+.res-hdr {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 20px;
-  border-radius: var(--radius-md);
-  margin-bottom: 24px;
-  font-weight: 600;
-  font-size: 15px;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-card);
+  gap: 20px;
 }
-.risk-alert .alert-time {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  font-weight: 400;
-  opacity: 0.8;
+.res-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
 }
-.alert--high   { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; }
-.alert--medium { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.3); color: #fcd34d; }
-.alert--low    { background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3); color: #86efac; }
+.res-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  letter-spacing: 0.01em;
+}
 
-/* Metric row */
-.metrics-row {
+/* ── Summary strip ───────────────────────────────────────────────────────── */
+.res-summary {
   display: grid;
-  grid-template-columns: 200px 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 20px;
+  grid-template-columns: 2fr 1.5fr 1fr 0.8fr;
+  gap: 1px;
+  background: var(--border-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 16px;
 }
-.metric-card {
+.res-diag-block,
+.res-stat {
+  background: var(--bg-card);
+  padding: 14px 18px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  gap: 4px;
 }
-.metric-label {
-  font-size: 11px;
+.res-stat-label {
+  font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.09em;
   color: var(--text-muted);
-  margin-bottom: 8px;
 }
-.metric-diagnosis {
+.res-diag-val {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.res-diag-icd {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.04em;
+}
+.res-stat-val {
   font-size: 22px;
   font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
 }
-.metric-sub {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-/* Gauge */
-.gauge-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-}
-.gauge-center {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  pointer-events: none;
-}
-.gauge-value { font-size: 26px; font-weight: 800; display: block; }
-.gauge-label { font-size: 11px; color: var(--text-muted); }
-
-/* SHAP card */
-.shap-card { margin-bottom: 20px; }
-.card-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
-.card-desc  { font-size: 13px; color: var(--text-secondary); margin-bottom: 20px; }
-
-.shap-list { display: flex; flex-direction: column; gap: 12px; }
-.shap-row  { display: grid; grid-template-columns: 200px 1fr 80px; gap: 12px; align-items: center; }
-.shap-feat { font-size: 13px; color: var(--text-secondary); }
-.shap-bar-track {
-  height: 10px;
+.res-conf-bar {
+  height: 3px;
   background: var(--border-card);
-  border-radius: 5px;
+  border-radius: 2px;
   overflow: hidden;
+  margin-top: 4px;
 }
-.shap-bar-fill {
+.res-conf-fill {
   height: 100%;
-  border-radius: 5px;
+  border-radius: 2px;
   transition: width 0.8s ease;
 }
-.shap-val { font-size: 13px; font-weight: 600; text-align: right; }
 
-/* Lower row */
-.lower-row {
+/* ── Cards ───────────────────────────────────────────────────────────────── */
+.res-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  margin-bottom: 14px;
+}
+.shap-star {
+  border-color: rgba(20, 184, 166, 0.22);
+  box-shadow: 0 0 0 1px rgba(20, 184, 166, 0.08), 0 4px 20px rgba(0, 0, 0, 0.28);
+}
+.res-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+.res-card-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.res-empty {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 16px 0;
+  font-style: italic;
+}
+
+/* ── Probability strip ───────────────────────────────────────────────────── */
+.prob-wrap { margin-top: 4px; }
+.prob-strip {
+  display: flex;
+  height: 14px;
+  border-radius: 7px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 10px;
+  background: var(--bg-elevated);
+}
+.prob-seg {
+  height: 100%;
+  transition: width 0.6s ease;
+  border-radius: 4px;
+}
+.prob-legend {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.prob-leg-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.prob-leg-item strong {
+  color: var(--text-primary);
+  font-weight: 700;
+  margin-left: 2px;
+}
+.prob-leg-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ── SHAP waterfall ──────────────────────────────────────────────────────── */
+.shap-waterfall { margin-top: 4px; }
+.shap-legend {
+  display: flex;
+  gap: 20px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+.shap-leg-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.shap-leg-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ── Lower row ───────────────────────────────────────────────────────────── */
+.res-lower {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 14px;
+  margin-bottom: 14px;
 }
 
-.factor-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-.factor-item { display: flex; align-items: flex-start; gap: 10px; }
-.factor-dot  { width: 8px; height: 8px; border-radius: 50%; background: var(--teal-primary); margin-top: 6px; flex-shrink: 0; }
-
-.rec-list    { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-.rec-item    { display: flex; gap: 10px; }
-.rec-check   {
-  width: 22px; height: 22px;
-  background: rgba(34,197,94,0.15);
-  color: #86efac;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 12px; font-weight: 700; flex-shrink: 0;
+.rf-list { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
+.rf-item { display: flex; gap: 12px; align-items: flex-start; }
+.rf-idx {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--teal-primary);
+  font-family: 'Courier New', monospace;
+  margin-top: 2px;
+  flex-shrink: 0;
+  letter-spacing: 0.04em;
 }
-.rec-text { font-size: 13px; color: var(--text-secondary); }
+.rf-item > span:last-child {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
 
-.result-actions { display: flex; gap: 12px; align-items: center; }
+.rec-list { margin-top: 10px; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; }
+.rec-item { font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; }
 
+/* ── Action bar ──────────────────────────────────────────────────────────── */
+.res-actions { display: flex; gap: 10px; align-items: center; }
+
+/* ── No result ───────────────────────────────────────────────────────────── */
 .no-result {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 16px; min-height: 60vh; text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 14px; min-height: 60vh; text-align: center;
 }
-.no-result h2 { font-size: 22px; }
-.no-result p  { color: var(--text-secondary); }
+.no-result h2 { font-size: 18px; }
+.no-result p  { color: var(--text-secondary); font-size: 13px; }
+
+/* ── Print Header Elements (Hidden on Web) ───────────────────────────────── */
+.print-header,
+.print-patient-card {
+  display: none;
+}
+
+/* ── Print ───────────────────────────────────────────────────────────────── */
+@media print {
+  /* Hide Web UI */
+  .sidebar, .res-actions, .res-hdr, .assess-hdr-btns { display: none !important; }
+  
+  /* Reset Backgrounds & Colors */
+  html, body, #root, main, .results {
+    background: transparent !important;
+    background-color: white !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  
+  .results { max-width: 100%; display: block; }
+
+  /* Ensure text is distinct on white paper */
+  * { color: #000 !important; }
+  
+  /* Retain specific colors for visual charts */
+  .prob-leg-dot, .prob-seg, .shap-leg-dot, .res-conf-fill, .res-diag-val, .rf-idx {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Show and Style Print Headers */
+  .print-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #000;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .ph-clinic { font-size: 22px; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; }
+  .ph-doc-title { font-size: 12px; color: #555 !important; font-weight: 700; letter-spacing: 0.12em; margin-top: 4px; }
+  .ph-right { text-align: right; font-size: 11px; color: #555 !important; font-family: 'Courier New', monospace; }
+  
+  .print-patient-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border: 1px solid #ccc;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+  }
+  .ppc-row {
+    display: grid;
+    grid-template-columns: 110px 1.5fr 190px 1.5fr;
+    font-size: 12px;
+    align-items: baseline;
+  }
+  .ppc-label { font-weight: 700; text-transform: uppercase; font-size: 9.5px; color: #555 !important; }
+  .ppc-val { font-weight: 600; font-size: 13px; }
+
+  /* Adjust Cards for Print */
+  .res-card, .res-summary { 
+    break-inside: avoid; 
+    border: 1px solid #ccc !important; 
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 14px 16px;
+  }
+  .res-card-title { 
+    font-size: 15px; 
+    font-weight: 800; 
+    border-bottom: 1px solid #ccc; 
+    padding-bottom: 6px; 
+    margin-bottom: 10px; 
+  }
+  .res-card-desc { font-size: 11px; color: #444 !important; }
+  
+  /* SVG Charts */
+  .shap-waterfall .recharts-surface { overflow: visible; }
+  .recharts-cartesian-axis-tick-value { fill: #000 !important; font-weight: 600; }
+}

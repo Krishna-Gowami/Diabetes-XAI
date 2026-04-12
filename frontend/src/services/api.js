@@ -1,8 +1,7 @@
-"""
-Frontend API service — centralised axios calls.
-Usage: import api from './services/api'
-"""
-// src/services/api.js
+/**
+ * Frontend API service — centralised axios calls.
+ * Usage: import api from './services/api'
+ */
 
 import axios from 'axios'
 

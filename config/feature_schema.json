@@ -1,149 +1,242 @@
 {
   "schema_version": "2.0",
-  "feature_count": 16,
+  "feature_count": 27,
   "target_column": "Diabetes_012",
   "features": [
     {
-      "name": "GlucoseLevel",
-      "type": "continuous",
-      "category": "lab_value",
-      "unit": "mg/dL",
-      "min": 44,
-      "max": 500,
-      "shap_weight": 0.42,
-      "clinical_note": "Primary diagnostic marker"
+      "name": "HighBP",
+      "type": "binary",
+      "category": "medical_history",
+      "values": [0, 1],
+      "min": 0,
+      "max": 1,
+      "derived": false
     },
     {
-      "name": "HbA1c",
-      "type": "continuous",
-      "category": "lab_value",
-      "unit": "%",
-      "min": 3.5,
-      "max": 14.0,
-      "shap_weight": 0.38,
-      "clinical_note": "3-month blood sugar average"
+      "name": "HighChol",
+      "type": "binary",
+      "category": "medical_history",
+      "values": [0, 1],
+      "min": 0,
+      "max": 1,
+      "derived": false
     },
     {
-      "name": "FastingGlucose",
-      "type": "continuous",
-      "category": "lab_value",
-      "unit": "mg/dL",
-      "min": 60,
-      "max": 400,
-      "shap_weight": 0.30,
-      "clinical_note": "Fasting glucose — separates pre-diabetic threshold"
-    },
-    {
-      "name": "LipidLevel",
-      "type": "continuous",
-      "category": "lab_value",
-      "unit": "mg/dL",
-      "min": 50,
-      "max": 600,
-      "shap_weight": 0.15,
-      "clinical_note": "Dyslipidaemia comorbidity marker"
+      "name": "CholCheck",
+      "type": "binary",
+      "category": "care_access",
+      "values": [0, 1],
+      "min": 0,
+      "max": 1,
+      "derived": false
     },
     {
       "name": "BMI",
       "type": "continuous",
       "category": "anthropometric",
-      "unit": "kg/m2",
-      "min": 10.0,
-      "max": 70.0,
-      "shap_weight": 0.21,
-      "clinical_note": "Obesity — major modifiable risk"
-    },
-    {
-      "name": "Age",
-      "type": "continuous",
-      "category": "demographic",
-      "unit": "years",
-      "min": 1,
-      "max": 120,
-      "shap_weight": 0.18,
-      "clinical_note": "Risk increases with age"
-    },
-    {
-      "name": "DiabetesPedigreeFunction",
-      "type": "continuous",
-      "category": "genetic",
       "unit": null,
-      "min": 0.0,
-      "max": 2.5,
-      "shap_weight": 0.14,
-      "clinical_note": "Hereditary diabetes risk"
+      "min": 12,
+      "max": 98,
+      "derived": false
     },
     {
-      "name": "FamilyHistoryDiabetes",
-      "type": "binary",
-      "category": "medical_history",
-      "values": [0, 1],
-      "shap_weight": 0.12,
-      "clinical_note": "First-degree relative with diabetes"
-    },
-    {
-      "name": "Hypertension",
-      "type": "binary",
-      "category": "medical_history",
-      "values": [0, 1],
-      "shap_weight": 0.10,
-      "clinical_note": "Co-occurring condition"
-    },
-    {
-      "name": "HighCholesterol",
-      "type": "binary",
-      "category": "medical_history",
-      "values": [0, 1],
-      "shap_weight": 0.09,
-      "clinical_note": "Metabolic syndrome indicator"
-    },
-    {
-      "name": "HeartDiseaseHistory",
-      "type": "binary",
-      "category": "medical_history",
-      "values": [0, 1],
-      "shap_weight": 0.08,
-      "clinical_note": "Cardiovascular comorbidity"
-    },
-    {
-      "name": "SmokingStatus",
-      "type": "categorical",
-      "category": "lifestyle",
-      "values": ["never", "former", "current"],
-      "shap_weight": 0.06,
-      "clinical_note": "Modifiable lifestyle risk"
-    },
-    {
-      "name": "FruitsVeggies",
+      "name": "Smoker",
       "type": "binary",
       "category": "lifestyle",
       "values": [0, 1],
-      "shap_weight": 0.05,
-      "clinical_note": "Daily fruit and vegetable intake"
+      "min": 0,
+      "max": 1,
+      "derived": false
     },
     {
-      "name": "GenHealth",
-      "type": "categorical",
+      "name": "Stroke",
+      "type": "binary",
+      "category": "medical_history",
+      "values": [0, 1],
+      "min": 0,
+      "max": 1,
+      "derived": false
+    },
+    {
+      "name": "HeartDiseaseorAttack",
+      "type": "binary",
+      "category": "medical_history",
+      "values": [0, 1],
+      "min": 0,
+      "max": 1,
+      "derived": false
+    },
+    {
+      "name": "PhysActivity",
+      "type": "binary",
       "category": "lifestyle",
+      "values": [0, 1],
+      "min": 0,
+      "max": 1,
+      "derived": false
+    },
+    {
+      "name": "Fruits",
+      "type": "binary",
+      "category": "lifestyle",
+      "values": [0, 1],
+      "min": 0,
+      "max": 1,
+      "derived": false
+    },
+    {
+      "name": "Veggies",
+      "type": "binary",
+      "category": "lifestyle",
+      "values": [0, 1],
+      "min": 0,
+      "max": 1,
+      "derived": false
+    },
+    {
+      "name": "HvyAlcoholConsump",
+      "type": "binary",
+      "category": "lifestyle",
+      "values": [0, 1],
+      "min": 0,
+      "max": 1,
+      "derived": false
+    },
+    {
+      "name": "AnyHealthcare",
+      "type": "binary",
+      "category": "care_access",
+      "values": [0, 1],
+      "min": 0,
+      "max": 1,
+      "derived": false
+    },
+    {
+      "name": "NoDocbcCost",
+      "type": "binary",
+      "category": "care_access",
+      "values": [0, 1],
+      "min": 0,
+      "max": 1,
+      "derived": false
+    },
+    {
+      "name": "GenHlth",
+      "type": "ordinal",
+      "category": "self_report",
       "values": [1, 2, 3, 4, 5],
-      "shap_weight": 0.11,
-      "clinical_note": "General health scale 1=excellent...5=poor"
+      "min": 1,
+      "max": 5,
+      "derived": false
+    },
+    {
+      "name": "MentHlth",
+      "type": "continuous",
+      "category": "self_report",
+      "unit": "days",
+      "min": 0,
+      "max": 30,
+      "derived": false
+    },
+    {
+      "name": "PhysHlth",
+      "type": "continuous",
+      "category": "self_report",
+      "unit": "days",
+      "min": 0,
+      "max": 30,
+      "derived": false
     },
     {
       "name": "DiffWalk",
       "type": "binary",
       "category": "medical_history",
       "values": [0, 1],
-      "shap_weight": 0.09,
-      "clinical_note": "Difficulty walking/climbing stairs"
+      "min": 0,
+      "max": 1,
+      "derived": false
+    },
+    {
+      "name": "Sex",
+      "type": "binary",
+      "category": "demographic",
+      "values": [0, 1],
+      "min": 0,
+      "max": 1,
+      "derived": false
+    },
+    {
+      "name": "Age",
+      "type": "ordinal",
+      "category": "demographic",
+      "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+      "min": 1,
+      "max": 13,
+      "derived": false
+    },
+    {
+      "name": "Education",
+      "type": "ordinal",
+      "category": "demographic",
+      "values": [1, 2, 3, 4, 5, 6],
+      "min": 1,
+      "max": 6,
+      "derived": false
     },
     {
       "name": "Income",
       "type": "ordinal",
-      "category": "lifestyle",
+      "category": "demographic",
       "values": [1, 2, 3, 4, 5, 6, 7, 8],
-      "shap_weight": 0.04,
-      "clinical_note": "Income scale 1-8"
+      "min": 1,
+      "max": 8,
+      "derived": false
+    },
+
+    {
+      "name": "CardioRiskCount",
+      "type": "continuous",
+      "category": "derived",
+      "unit": "count",
+      "min": 0,
+      "max": 4,
+      "derived": true
+    },
+    {
+      "name": "UnhealthyDaysTotal",
+      "type": "continuous",
+      "category": "derived",
+      "unit": "days",
+      "min": 0,
+      "max": 60,
+      "derived": true
+    },
+    {
+      "name": "LifestyleRiskCount",
+      "type": "continuous",
+      "category": "derived",
+      "unit": "count",
+      "min": 0,
+      "max": 4,
+      "derived": true
+    },
+    {
+      "name": "BMI_Age",
+      "type": "continuous",
+      "category": "derived",
+      "unit": null,
+      "min": 0,
+      "max": 1300,
+      "derived": true
+    },
+    {
+      "name": "CareAccessBarrier",
+      "type": "continuous",
+      "category": "derived",
+      "unit": "count",
+      "min": 0,
+      "max": 2,
+      "derived": true
     }
   ],
   "target": {
@@ -155,7 +248,7 @@
       "2": "Diabetes"
     }
   },
-  "deprecated_features": ["SkinThickness"],
+  "deprecated_features": [],
   "preprocessing_order": [
     "drop_deprecated",
     "impute_missing",

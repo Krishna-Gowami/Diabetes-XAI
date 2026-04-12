@@ -7,7 +7,6 @@ and personalised recommendations.
 
 from __future__ import annotations
 
-import yaml
 from pathlib import Path
 
 

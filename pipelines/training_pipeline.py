@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.data_processing.load_data import load_raw_dataset, load_config
 from src.data_processing.clean_data import clean_data, scale_features
+from src.data_processing.feature_engineering import add_engineered_features
 from src.data_processing.split_dataset import split_dataset, apply_smote
 from src.synthetic_data.train_ctgan import train_ctgan
 from src.synthetic_data.generate_synthetic import generate_synthetic_data, combine_real_and_synthetic
@@ -29,9 +30,10 @@ log = get_training_logger()
 
 def run_training_pipeline(config_path: str = "config/config.yaml") -> None:
     t0 = time.time()
-    log.info("════════════════════════════════════════════")
-    log.info(" DIABETES XAI  ─  TRAINING PIPELINE  v2.0 ")
-    log.info("════════════════════════════════════════════")
+    # Avoid Unicode box-drawing characters for Windows console compatibility.
+    log.info("============================================")
+    log.info(" DIABETES XAI  -  TRAINING PIPELINE  v2.0 ")
+    log.info("============================================")
 
     cfg = load_config(config_path)
     seed = cfg["project"]["seed"]
@@ -43,6 +45,7 @@ def run_training_pipeline(config_path: str = "config/config.yaml") -> None:
     # ── Step 2: Clean data (pre-split) ────────────────────────────────────
     log.info("[2/8] Cleaning data…")
     df_clean = clean_data(df)
+    df_clean = add_engineered_features(df_clean)
     df_clean.to_csv(cfg["paths"]["data"]["processed"], index=False)
 
     # ── Step 3: Split 80/20 ────────────────────────────────────────────────
@@ -64,20 +67,25 @@ def run_training_pipeline(config_path: str = "config/config.yaml") -> None:
     X_smote, y_smote = apply_smote(X_train, y_train, random_state=seed)
 
     # ── Step 6: CTGAN Augmentation ─────────────────────────────────────────
-    log.info("[6/8] Training CTGAN and generating synthetic data…")
-    ctgan_cfg   = cfg["ctgan"]
-    ctgan_model = train_ctgan(
-        X_smote, y_smote,
-        epochs=ctgan_cfg["epochs"],
-        batch_size=ctgan_cfg["batch_size"],
-        random_state=seed,
-        verbose=ctgan_cfg.get("verbose", False),
-        save_path=cfg["paths"]["artifacts"]["ctgan_model"],
-    )
+    ctgan_cfg = cfg.get("ctgan", {})
+    if ctgan_cfg.get("enabled", True):
+        log.info("[6/8] Training CTGAN and generating synthetic data…")
+        ctgan_model = train_ctgan(
+            X_smote, y_smote,
+            epochs=ctgan_cfg["epochs"],
+            batch_size=ctgan_cfg["batch_size"],
+            random_state=seed,
+            verbose=ctgan_cfg.get("verbose", False),
+            save_path=cfg["paths"]["artifacts"]["ctgan_model"],
+        )
 
-    n_synthetic = int(len(X_smote) * ctgan_cfg["synthetic_ratio"])
-    synthetic_df = generate_synthetic_data(ctgan_model, n_synthetic)
-    X_aug, y_aug = combine_real_and_synthetic(X_smote, y_smote, synthetic_df)
+        n_synthetic = int(len(X_smote) * ctgan_cfg["synthetic_ratio"])
+        synthetic_df = generate_synthetic_data(ctgan_model, n_synthetic)
+        X_aug, y_aug = combine_real_and_synthetic(X_smote, y_smote, synthetic_df)
+    else:
+        log.info("[6/8] CTGAN disabled by config; using SMOTE-balanced training data only")
+        ctgan_model = None
+        X_aug, y_aug = X_smote, y_smote
 
     # ── Step 7: Train models ──────────────────────────────────────────────
     log.info("[7/8] Training all models…")
@@ -112,10 +120,10 @@ def run_training_pipeline(config_path: str = "config/config.yaml") -> None:
     )
 
     elapsed = time.time() - t0
-    log.info("════════════════════════════════════════════")
+    log.info("============================================")
     log.info(" Training pipeline complete in %.1f seconds ", elapsed)
     log.info(" Best model: %-20s", best_name)
-    log.info("════════════════════════════════════════════")
+    log.info("============================================")
 
 
 if __name__ == "__main__":

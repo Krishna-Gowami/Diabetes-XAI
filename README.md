@@ -52,7 +52,7 @@ python pipelines/training_pipeline.py
 
 ### 4. Start the API
 ```bash
-uvicorn api.prediction_api:app --host 0.0.0.0 --port 8000 --reload
+python -m uvicorn api.prediction_api:app --host 0.0.0.0 --port 8000 --reload
 ```
 
 ### 5. Start the frontend

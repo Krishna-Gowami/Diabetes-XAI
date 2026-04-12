@@ -58,7 +58,7 @@ def load_raw_dataset(
 def _validate_columns(df: pd.DataFrame, schema_path: str | Path) -> None:
     """Warn on missing expected features; log extra columns."""
     schema = load_feature_schema(schema_path)
-    expected = {f["name"] for f in schema["features"]}
+    expected = {f["name"] for f in schema["features"] if not f.get("derived", False)}
     deprecated = set(schema.get("deprecated_features", []))
     actual = set(df.columns)
 
@@ -74,7 +74,9 @@ def _validate_columns(df: pd.DataFrame, schema_path: str | Path) -> None:
 
 
 def _log_basic_stats(df: pd.DataFrame) -> None:
-    log.info("Target distribution:\n%s", df.iloc[:, -1].value_counts().to_string())
+    # Prefer schema target if present; fall back to last column.
+    target_col = "Diabetes_012" if "Diabetes_012" in df.columns else df.columns[-1]
+    log.info("Target distribution (%s):\n%s", target_col, df[target_col].value_counts().to_string())
     null_counts = df.isnull().sum()
     nulls = null_counts[null_counts > 0]
     if nulls.empty:

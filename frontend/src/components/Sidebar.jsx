@@ -1,6 +1,6 @@
 import React from 'react'
 import { NavLink } from 'react-router-dom'
-import { Activity, Stethoscope, BarChart3, FileText, Settings, Wifi } from 'lucide-react'
+import { Activity, Stethoscope, BarChart3, FileText } from 'lucide-react'
 import './Sidebar.css'
 
 const NAV_ITEMS = [

@@ -20,7 +20,7 @@ import yaml
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field
 
 from pipelines.inference_pipeline import run_inference, get_artifacts
 from src.utils.logger import get_api_logger
@@ -49,29 +49,27 @@ app.add_middleware(
 
 # ── Request / Response schemas ─────────────────────────────────────────────────
 class PatientInput(BaseModel):
-    GlucoseLevel:             float = Field(..., ge=44, le=500,  description="Blood glucose mg/dL")
-    HbA1c:                    float = Field(..., ge=3.5, le=14,  description="HbA1c %")
-    FastingGlucose:           float = Field(..., ge=60, le=400,  description="Fasting glucose mg/dL")
-    LipidLevel:               float = Field(..., ge=50, le=600,  description="Lipid level mg/dL")
-    BMI:                      float = Field(..., ge=10, le=70,   description="Body mass index")
-    Age:                      int   = Field(..., ge=1, le=120,   description="Age in years")
-    DiabetesPedigreeFunction: float = Field(..., ge=0, le=2.5,   description="Hereditary risk score")
-    FamilyHistoryDiabetes:    int   = Field(..., ge=0, le=1)
-    Hypertension:             int   = Field(..., ge=0, le=1)
-    HighCholesterol:          int   = Field(..., ge=0, le=1)
-    HeartDiseaseHistory:      int   = Field(..., ge=0, le=1)
-    SmokingStatus:            str   = Field(...,                  description="never | former | current")
-    FruitsVeggies:            int   = Field(..., ge=0, le=1)
-    GenHealth:                int   = Field(..., ge=1, le=5,     description="1=excellent…5=poor")
-    DiffWalk:                 int   = Field(..., ge=0, le=1)
-    Income:                   int   = Field(..., ge=1, le=8)
-
-    @validator("SmokingStatus")
-    def validate_smoking(cls, v: str) -> str:
-        allowed = {"never", "former", "current"}
-        if v.lower() not in allowed:
-            raise ValueError(f"SmokingStatus must be one of {allowed}")
-        return v.lower()
+    HighBP:              int = Field(..., ge=0, le=1)
+    HighChol:            int = Field(..., ge=0, le=1)
+    CholCheck:           int = Field(..., ge=0, le=1)
+    BMI:                 int = Field(..., ge=12, le=98)
+    Smoker:              int = Field(..., ge=0, le=1)
+    Stroke:              int = Field(..., ge=0, le=1)
+    HeartDiseaseorAttack:int = Field(..., ge=0, le=1)
+    PhysActivity:        int = Field(..., ge=0, le=1)
+    Fruits:              int = Field(..., ge=0, le=1)
+    Veggies:             int = Field(..., ge=0, le=1)
+    HvyAlcoholConsump:   int = Field(..., ge=0, le=1)
+    AnyHealthcare:       int = Field(..., ge=0, le=1)
+    NoDocbcCost:         int = Field(..., ge=0, le=1)
+    GenHlth:             int = Field(..., ge=1, le=5)
+    MentHlth:            int = Field(..., ge=0, le=30)
+    PhysHlth:            int = Field(..., ge=0, le=30)
+    DiffWalk:            int = Field(..., ge=0, le=1)
+    Sex:                 int = Field(..., ge=0, le=1)
+    Age:                 int = Field(..., ge=1, le=13)
+    Education:           int = Field(..., ge=1, le=6)
+    Income:              int = Field(..., ge=1, le=8)
 
 
 class PredictionResponse(BaseModel):

@@ -68,7 +68,7 @@ def apply_smote(
 
     log.info("Class distribution AFTER SMOTE:\n%s", y_res.value_counts().to_string())
     log.info(
-        "SMOTE expanded training set: %d → %d rows",
+        "SMOTE expanded training set: %d -> %d rows",
         len(X_train), len(X_res),
     )
     return X_res, y_res
